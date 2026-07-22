@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Questions ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ffd6e7,#fff0f5);
+}
+.card{
+background:#fff;
+width:380px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+text-align:center;
+}
+.page{display:none;}
+.page.active{display:block;}
+button{
+padding:12px 22px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:16px;
+}
+.yes{background:#ff5f8f;color:white;}
+.next{background:#ff8eb0;color:white;}
+.no{background:#ddd;position:relative;}
+label{display:block;margin:10px;text-align:left;}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div id="page1" class="page active">
+<h1>Hi, Cherry! 💗</h1>
+<p>I wanted to ask you this in a slightly different way.</p>
+<h2>Would you like to go on a date with me?</h2>
+
+<button class="yes" onclick="showPage(2)">Yes 😊</button>
+<button class="no" id="noButton">Not Yet 🙈</button>
+</div>
+
+<div id="page2" class="page">
+<h2>🍽️ First Question</h2>
+<p>What would you like to eat?</p>
+
+<label><input type="radio" name="food" value="Japanese"> Japanese 🍣</label>
+<label><input type="radio" name="food" value="Samgyupsal"> Samgyupsal 🥩</label>
+<label><input type="radio" name="food" value="Coffee Date"> Coffee ☕</label>
+<label><input type="radio" name="food" value="Surprise Me"> Surprise Me ❤️</label>
+
+<button class="next" onclick="showPage(3)">Next</button>
+</div>
+
+<div id="page3" class="page">
+<h2>📅 Second Question</h2>
+<p>When are you free?</p>
+
+<label><input type="radio" name="day" value="Saturday"> Saturday</label>
+<label><input type="radio" name="day" value="Sunday"> Sunday</label>
+<label><input type="radio" name="day" value="Next Week"> Next Week</label>
+
+<button class="next" onclick="showPage(4)">Next</button>
+</div>
+
+<div id="page4" class="page">
+<h2>📍 Third Question</h2>
+<p>Where would you like to go?</p>
+
+<label><input type="radio" name="place" value="Cafe"> Café ☕</label>
+<label><input type="radio" name="place" value="Movie"> Movie 🎬</label>
+<label><input type="radio" name="place" value="Arcade"> Arcade 🎮</label>
+<label><input type="radio" name="place" value="Park"> Park 🌸</label>
+
+<button class="next" onclick="finish()">Finish ❤️</button>
+</div>
+
+<div id="page5" class="page">
+<h2>🎉 Thank You!</h2>
+
+<p id="summary"></p>
+
+<p>
+Thank you for saying yes ❤️<br>
+I'll message you so we can plan everything!
+</p>
+</div>
+
+</div>
+
+<script>
+const no=document.getElementById("noButton");
+
+no.addEventListener("mouseenter",()=>{
+const x=Math.random()*220-110;
+const y=Math.random()*120-60;
+no.style.transform=`translate(${x}px,${y}px)`;
+});
+
+function showPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+}
+
+function getValue(name){
+const selected=document.querySelector(`input[name="${name}"]:checked`);
+return selected?selected.value:"Not selected";
+}
+
+function finish(){
+
+const food=getValue("food");
+const day=getValue("day");
+const place=getValue("place");
+
+document.getElementById("summary").innerHTML=
+`❤️ Here's what you picked:<br><br>
+🍽️ Food: <b>${food}</b><br>
+📅 Day: <b>${day}</b><br>
+📍 Place: <b>${place}</b>`;
+
+showPage(5);
+
+}
+</script>
+
+</body>
+</html>
